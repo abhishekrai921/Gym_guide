@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONPATH // 90-Day Beginner to Intermediate Gym Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#0B1120',
+            slatecard: '#1E293B',
+            slatedeep: '#131C31',
+            ember: '#F97316',
+            emeraldpro: '#10B981',
+            cyanpro: '#06B6D4'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F97316; }
+
+    /* Looping Exercise SVG Animations */
+    @keyframes pressUpDown {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes inclinePress {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(10px, -18px); }
+    }
+    @keyframes flyArcLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-42deg); }
+    }
+    @keyframes flyArcRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(42deg); }
+    }
+    @keyframes pulloverSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-68deg); }
+    }
+    @keyframes latPull {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(24px); }
+    }
+    @keyframes rowPull {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-20px); }
+    }
+    @keyframes shrugLift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes curlArc {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-105deg); }
+    }
+    @keyframes pushdownExt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(75deg); }
+    }
+    @keyframes skullExt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-80deg); }
+    }
+    @keyframes squatMotion {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+    }
+    @keyframes legPressSled {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-15px, 15px); }
+    }
+    @keyframes legExtKick {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-65deg); }
+    }
+    @keyframes legCurlBend {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(80deg); }
+    }
+    @keyframes calfLift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes legRaiseLift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-72deg); }
+    }
+    @keyframes crunchCurl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(34deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .anim-press { animation: pressUpDown 2.2s ease-in-out infinite; }
+    .anim-incline { animation: inclinePress 2.2s ease-in-out infinite; }
+    .anim-fly-l { transform-origin: 48px 52px; animation: flyArcLeft 2.4s ease-in-out infinite; }
+    .anim-fly-r { transform-origin: 72px 52px; animation: flyArcRight 2.4s ease-in-out infinite; }
+    .anim-pullover { transform-origin: 42px 54px; animation: pulloverSwing 2.5s ease-in-out infinite; }
+    .anim-lat { animation: latPull 2.2s ease-in-out infinite; }
+    .anim-row { animation: rowPull 2.2s ease-in-out infinite; }
+    .anim-shrug { animation: shrugLift 1.9s ease-in-out infinite; }
+    .anim-curl { transform-origin: 58px 50px; animation: curlArc 2.1s ease-in-out infinite; }
+    .anim-pushdown { transform-origin: 54px 48px; animation: pushdownExt 2.0s ease-in-out infinite; }
+    .anim-skull { transform-origin: 48px 54px; animation: skullExt 2.2s ease-in-out infinite; }
+    .anim-squat { animation: squatMotion 2.4s ease-in-out infinite; }
+    .anim-sled { animation: legPressSled 2.3s ease-in-out infinite; }
+    .anim-legext { transform-origin: 64px 56px; animation: legExtKick 2.2s ease-in-out infinite; }
+    .anim-legcurl { transform-origin: 72px 58px; animation: legCurlBend 2.2s ease-in-out infinite; }
+    .anim-calf { animation: calfLift 1.8s ease-in-out infinite; }
+    .anim-legraise { transform-origin: 54px 66px; animation: legRaiseLift 2.4s ease-in-out infinite; }
+    .anim-crunch { transform-origin: 68px 66px; animation: crunchCurl 2.2s ease-in-out infinite; }
+    .anim-pulse { animation: pulseGlow 2s ease-in-out infinite; }
+    .anim-sway { transform-origin: 60px 20px; animation: gentleSway 2.6s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 selection:bg-orange-500 selection:text-white">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">IRONPATH <span class="text-orange-500">BLUEPRINT</span></h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30">90-Day + Pro Roadmap</span>
+          </div>
+          <p class="text-xs text-slate-400">Interactive Gym Motion Guide, Muscle Atlas &amp; Workout Tracker</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Pills -->
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('warmupModal')" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Warm-Up &amp; Stretches
+        </button>
+        <button onclick="openModal('rulesModal')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Rules &amp; Diet
+        </button>
+        <button onclick="openModal('githubModal')" title="Host on GitHub Pages" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Phase Selector Tabs -->
+    <div class="bg-[#131C31] border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="phaseTabs">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+    <!-- Phase Overview Banner -->
+    <section id="phaseBanner" class="rounded-2xl bg-gradient-to-r from-slate-800/90 via-[#192338] to-slate-800/90 border border-slate-700/80 p-5 mb-6 shadow-xl">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Workout Controls: Day Selector + Search + Muscle Filter + Progress -->
+    <div id="workoutControls" class="space-y-4 mb-6">
+      <!-- Day Selector Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="dayPills">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Daily Progress Pill -->
+        <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700 px-3.5 py-2 rounded-xl">
+          <div class="text-xs">
+            <span class="text-slate-400">Sets Completed:</span>
+            <span id="progressCount" class="font-bold text-orange-400 ml-1">0 / 0</span>
+          </div>
+          <div class="w-24 h-2 bg-slate-900 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-orange-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button onclick="resetDayProgress()" title="Reset today's checkmarks" class="text-[11px] text-slate-400 hover:text-rose-400 underline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Search & Muscle Group Filter -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+          <input type="text" id="searchInput" oninput="renderExercises()" placeholder="Search exercise, muscle, or caution..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-500 transition" />
+        </div>
+        <div class="md:col-span-7 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="muscleFilterPills">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercise Cards Grid OR Month 4+ Roadmap View -->
+    <div id="mainContentArea">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Embedded Quick Stretch & Recovery Strip for Current Day -->
+    <section id="dayStretchStrip" class="mt-10 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 p-5 sm:p-6">
+      <!-- Populated dynamically based on current day's trained muscles -->
+    </section>
+
+  </main>
+
+  <!-- Floating Rest Timer Widget -->
+  <div class="fixed bottom-4 right-4 z-40 bg-[#1E293B]/95 backdrop-blur-md border border-slate-700 rounded-2xl shadow-2xl p-3 flex items-center gap-3">
+    <div class="flex flex-col">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rest Timer</span>
+      <span id="timerDisplay" class="text-xl font-black tabular-nums text-white">01:00</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button onclick="startTimer(60)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-500 hover:text-white text-xs font-bold text-slate-300 transition">60s</button>
+      <button onclick="startTimer(90)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-500 hover:text-white text-xs font-bold text-slate-300 transition">90s</button>
+      <button onclick="startTimer(120)" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-orange-500 hover:text-white text-xs font-bold text-slate-300 transition">2m</button>
+      <button onclick="stopTimer()" class="p-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 text-xs font-bold transition" title="Stop Timer">✕</button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Warm-Up & Post-Workout Stretch Atlas -->
+  <div id="warmupModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-[#131C31] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="p-5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Daily Warm-Up &amp; Post-Workout Recovery Atlas</h2>
+          <p class="text-xs text-slate-400">Prepare joints before lifting &amp; decompress muscles afterward</p>
+        </div>
+        <button onclick="closeModal('warmupModal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-8">
+        <!-- Pre-Workout Section -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base font-extrabold text-orange-400 uppercase tracking-wide">1. Daily Pre-Workout Warm-Up (10–12 Mins)</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">Month 2+ Rule: Add 1 light warm-up set of your 1st exercise</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-orange-400 mb-1">STEP 1 • 500m</div>
+              <div class="font-bold text-sm text-white">Treadmill Walk</div>
+              <p class="text-xs text-slate-400 mt-1">Steady, brisk walking pace to raise core body temperature. Do not sprint.</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-orange-400 mb-1">STEP 2 • 10x CW &amp; CCW</div>
+              <div class="font-bold text-sm text-white">5-Joint Rotations</div>
+              <p class="text-xs text-slate-400 mt-1">Shoulder, Wrist, Neck, Hip, and Ankle circles (10 clockwise + 10 anti-clockwise).</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-orange-400 mb-1">STEP 3 • 10 Reps</div>
+              <div class="font-bold text-sm text-white">Dynamic Toe Touches</div>
+              <p class="text-xs text-slate-400 mt-1">Feet hip-width apart, hinge down to touch toes smoothly (slight knee bend is fine).</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-orange-400 mb-1">STEP 4 • 2 × 25 Reps</div>
+              <div class="font-bold text-sm text-white">Light Jumps</div>
+              <p class="text-xs text-slate-400 mt-1">Two sets of 25 light hops on the balls of your feet to wake up calves &amp; nervous system.</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs font-bold text-orange-400 mb-1">STEP 5 • 10 Reps / Leg</div>
+              <div class="font-bold text-sm text-white">High Knee Raises</div>
+              <p class="text-xs text-slate-400 mt-1">Drive knees up toward chest alternating legs to open hip flexors.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Workout Stretches Grid -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base font-extrabold text-emerald-400 uppercase tracking-wide">2. Post-Workout Static Stretches (Hold 20–30 Secs Each)</h3>
+            <span class="text-xs text-slate-400">Breathe deeply • Never bounce into a static stretch</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="modalStretchGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Master Rules, Nutrition & Pain Guide -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-[#131C31] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="p-5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Golden Rules, Nutrition &amp; Recovery Science</h2>
+          <p class="text-xs text-slate-400">Essential principles across Week 1, Month 1, Month 2, Month 3 &amp; Beyond</p>
+        </div>
+        <button onclick="closeModal('rulesModal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-orange-400 mb-1">1. Breathing Rule (Every Rep)</div>
+          <p class="text-slate-300 text-xs leading-relaxed"><strong>Exhale</strong> during muscle contraction / lifting against gravity (pushing bar up, pulling bar down). <strong>Inhale</strong> slowly during the lowering/eccentric phase. Never hold your breath.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-emerald-400 mb-1">2. Good Pain vs. Bad Pain</div>
+          <p class="text-slate-300 text-xs leading-relaxed"><strong>Good Pain (DOMS):</strong> Dull muscle soreness peaking 36–72 hours after training—keep training through mild soreness. <strong>Bad Pain:</strong> Sharp, pinching pain in joints, tendons, or lower back—stop immediately.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-cyan-400 mb-1">3. Session Duration &amp; Timing</div>
+          <p class="text-slate-300 text-xs leading-relaxed">Finish weights within <strong>50–70 minutes</strong> (excluding warm-up). Train at roughly the same time daily so your circadian clock and digestion stay synchronized.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-amber-400 mb-1">4. Pre- &amp; Post-Workout Meals</div>
+          <p class="text-slate-300 text-xs leading-relaxed"><strong>2–2.5 hrs before:</strong> Complex carbs + lean protein (oats/rice/roti + eggs/chicken/paneer). <strong>20–30 mins after:</strong> Fast-absorbing protein (whey/egg whites) + simple carbs (banana, white rice, or boiled potato).</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-sky-400 mb-1">5. Homemade Intra-Workout Hydration</div>
+          <p class="text-slate-300 text-xs leading-relaxed">Mix <strong>750ml–1L water + juice of 1 lemon + a pinch of black salt (kala namak) + 1 tsp honey</strong>. Sip between sets to prevent cramps and maintain energy without artificial sugars.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-4">
+          <div class="font-bold text-purple-400 mb-1">6. Supplementation &amp; Tracking</div>
+          <p class="text-slate-300 text-xs leading-relaxed">No fat burners or boosters needed in Months 1–3. Stick to whole foods, optional <strong>Whey Protein</strong>, and <strong>3–5g Creatine Monohydrate</strong> daily. Use a ₹300 kitchen scale to track food portions accurately.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: GitHub Pages Hosting Instructions -->
+  <div id="githubModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-xl mx-auto bg-[#131C31] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden my-8">
+      <div class="p-5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-white">Host This Website Free on GitHub Pages</h2>
+        <button onclick="closeModal('githubModal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-300">
+        <p>This entire website is self-contained in a single <strong>index.html</strong> file with zero external image links, making it 100% ready for GitHub Pages:</p>
+        <ol class="list-decimal list-inside space-y-2.5 bg-slate-800/80 p-4 rounded-xl border border-slate-700">
+          <li>Create a new public repository on <strong>github.com</strong> (e.g., <code class="text-orange-400">my-gym-blueprint</code>).</li>
+          <li>Click <strong>Add file → Upload files</strong>, upload this file renamed as <code class="text-orange-400">index.html</code>, and click <strong>Commit changes</strong>.</li>
+          <li>Go to <strong>Settings → Pages</strong>, select <code class="text-emerald-400">main</code> branch under <em>Build and deployment</em>, and click <strong>Save</strong>. Your live mobile-ready gym app URL will appear in ~60 seconds!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE WORKOUT DATABASE (WEEK 1, MONTH 1, MONTH 2, MONTH 3)
+    // =========================================================================
+    const STRETCH_LIBRARY = [
+      { id: 'st-hang', name: 'Dead Hang (3 Grip Widths)', duration: '3 × 10s (Close, Med, Wide)', category: 'Pull & Upper', relaxes: 'Spine, Lats, Shoulders & Forearms', anim: 'dead_hang', tip: 'Relax shoulders completely; let gravity decompress your vertebrae.' },
+      { id: 'st-pec', name: 'Doorway / Rack Pec Stretch', duration: '2 × 25s / side', category: 'Push & Chest', relaxes: 'Pectorals & Front Deltoids', anim: 'fly', tip: 'Place forearm against rack at 90° and gently turn torso away.' },
+      { id: 'st-shoulder', name: 'Cross-Body Shoulder Stretch', duration: '2 × 25s / arm', category: 'Push & Chest', relaxes: 'Rear & Lateral Deltoids', anim: 'row', tip: 'Pull arm straight across chest without shrugging shoulder up.' },
+      { id: 'st-tricep', name: 'Overhead Tricep Stretch', duration: '2 × 25s / arm', category: 'Push & Arms', relaxes: 'Triceps Long Head & Lats', anim: 'overhead_ext', tip: 'Reach hand down center of upper back and gently press elbow.' },
+      { id: 'st-child', name: 'Child’s Pose Lat Stretch', duration: '2 × 30s', category: 'Pull & Back', relaxes: 'Lats, Teres Major & Lower Back', anim: 'pullover', tip: 'Sit hips back onto heels and walk fingertips forward on floor.' },
+      { id: 'st-forearm', name: 'Wrist & Forearm Flexor Stretch', duration: '2 × 20s / arm', category: 'Pull & Arms', relaxes: 'Forearm Flexors & Extensors', anim: 'wrist_curl', tip: 'Extend arm straight, palm up, and gently pull fingers down.' },
+      { id: 'st-quad', name: 'Standing Quad Stretch', duration: '2 × 25s / leg', category: 'Legs & Lower', relaxes: 'Quadriceps & Hip Flexors', anim: 'leg_curl', tip: 'Keep knees touching together and tuck hips slightly forward.' },
+      { id: 'st-ham', name: 'Seated / Lying Hamstring Stretch', duration: '2 × 25s / leg', category: 'Legs & Lower', relaxes: 'Hamstrings & Glutes', anim: 'leg_raise', tip: 'Hinge at the hips with a flat back rather than rounding your spine.' },
+      { id: 'st-glute', name: 'Lying Figure-4 Glute Stretch', duration: '2 × 30s / side', category: 'Legs & Lower', relaxes: 'Glutes, Piriformis & Hips', anim: 'crunch', tip: 'Cross ankle over opposite knee and pull thigh gently toward chest.' },
+      { id: 'st-calf', name: 'Wall Calf & Achilles Stretch', duration: '2 × 25s / leg', category: 'Legs & Lower', relaxes: 'Gastrocnemius & Soleus', anim: 'calf_raise', tip: 'Keep back heel pressed firmly into the floor with knee straight.' },
+      { id: 'st-cobra', name: 'Cobra Abdominal Stretch', duration: '2 × 25s', category: 'Core & Outdoor', relaxes: 'Rectus Abdominis & Hip Flexors', anim: 'crunch', tip: 'Press palms into mat, keep hips down, and lift chest smoothly.' },
+      { id: 'st-hip', name: 'Kneeling Hip Flexor Lunge', duration: '2 × 25s / side', category: 'Core & Outdoor', relaxes: 'Psoas, Hip Flexors & Quads', anim: 'lunge', tip: 'Squeeze rear glute and shift weight slightly forward without arching back.' }
+    ];
+
+    const WORKOUT_DATA = {
+      week1: {
+        id: 'week1',
+        tabTitle: 'Week 1: Foundation',
+        badge: 'DAYS 1–7 • CONDITIONING',
+        title: 'First Week Beginner Foundation & Conditioning',
+        subtitle: 'Focus 100% on movement mechanics, breathing rhythm, and joint adaptation. Use light-to-moderate weights—zero failure sets.',
+        rules: ['10–12 min daily warm-up mandatory', 'Moderate weights (stop 3–4 reps before failure)', 'Finish every gym day with 3×10s Dead Hangs', '50–60 min max session time'],
+        days: [
+          {
+            id: 'w1-d1',
+            label: 'Day 1 & 4: Push & Core',
+            focus: 'Chest, Shoulders, Triceps & Abs',
+            stretchCat: ['Push & Chest', 'Core & Outdoor', 'Pull & Upper'],
+            exercises: [
+              { name: 'Flat Dumbbell Press', sets: 2, reps: '12–15', intensity: 'Moderate', primary: 'Chest', secondary: ['Front Delts', 'Triceps'], anim: 'bench_press', cues: ['Lie with natural slight arch in lower back.', 'Lower dumbbells until chest stretch, then press up and exhale.'], caution: 'Do not drop elbows too deep below bench level to protect shoulder capsules.' },
+              { name: 'Incline Dumbbell Press', sets: 2, reps: '12–15', intensity: 'Moderate', primary: 'Upper Chest', secondary: ['Front Delts', 'Triceps'], anim: 'incline_press', cues: ['Set bench to low incline (~30°).', 'Keep elbows tucked at ~45° from torso.'], caution: 'Avoid flaring elbows straight out to 90°.' },
+              { name: 'Seated Shoulder Dumbbell Press', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Shoulders', secondary: ['Triceps', 'Upper Traps'], anim: 'overhead_press', cues: ['Keep back pressed firmly against upright pad.', 'Lower until elbows reach 90°, then press overhead.'], caution: 'Do not arch lower back excessively when pressing up.' },
+              { name: 'Side Lateral Raises', sets: 2, reps: '12–15', intensity: 'Light-Mod', primary: 'Side Delts', secondary: ['Traps'], anim: 'lateral_raise', cues: ['Slight forward hinge at hips, soft bend in elbows.', 'Raise arms out to shoulder height—do not swing torso.'], caution: 'Use light weights; heavy weights shift tension onto neck/traps.' },
+              { name: 'Tricep Cable Pushdown', sets: 3, reps: '15', intensity: 'Moderate', primary: 'Triceps', secondary: ['Forearms'], anim: 'tricep_pushdown', cues: ['Grip straight bar slightly narrower than shoulder width.', 'Pin elbows to ribs, push down until arms lock, return to 90°.'], caution: 'Do not let elbows drift forward or flare outward.' },
+              { name: 'Lying Leg Raises', sets: 3, reps: '10–15', intensity: 'Bodyweight', primary: 'Lower Abs', secondary: ['Hip Flexors'], anim: 'leg_raise', cues: ['Tuck hands slightly under hips for lower-back support.', 'Keep knees softly bent and raise legs smoothly without jerking.'], caution: 'Lower legs slowly; do not let lower back arch off the floor.' }
+            ]
+          },
+          {
+            id: 'w1-d2',
+            label: 'Day 2 & 5: Pull & Legs',
+            focus: 'Back, Traps, Quads, Hamstrings & Biceps',
+            stretchCat: ['Pull & Back', 'Legs & Lower', 'Pull & Upper'],
+            exercises: [
+              { name: 'Lat Pulldown', sets: 3, reps: '12–15', intensity: 'Moderate', primary: 'Lats (Back)', secondary: ['Biceps', 'Rear Delts'], anim: 'lat_pulldown', cues: ['Grip bar wider than shoulders, lean back slightly.', 'Pull bar down to upper chest, squeeze lats, control return.'], caution: 'Never pull the bar behind your neck—always pull to upper chest.' },
+              { name: 'Seated Mid Row (V-Bar)', sets: 2, reps: '12–15', intensity: 'Moderate', primary: 'Mid Back', secondary: ['Lats', 'Biceps'], anim: 'row', cues: ['Keep chest lifted and knees slightly bent.', 'Pull V-handle toward lower abs and squeeze shoulder blades.'], caution: 'Do not round your upper back forward on the stretch.' },
+              { name: 'Barbell Shrugs', sets: 3, reps: '12–15', intensity: 'Moderate', primary: 'Upper Traps', secondary: ['Forearms'], anim: 'shrugs', cues: ['Hold barbell at shoulder width with slight hip hinge.', 'Shrug shoulders straight up toward ears, hold 1s, lower slowly.'], caution: 'Do not roll shoulders in circles—move straight up and down.' },
+              { name: 'Leg Press', sets: 3, reps: '12–15', intensity: 'Moderate', primary: 'Quads', secondary: ['Glutes', 'Hamstrings'], anim: 'leg_press', cues: ['Place feet shoulder-width in center of platform, toes slightly out.', 'Lower sled until knees reach ~90°, push through heels.'], caution: 'Never lock knees completely straight at the top, and keep lower back flat on pad.' },
+              { name: 'Cable Bicep Curl', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Biceps', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['Hold straight handle at shoulder width with elbows pinned.', 'Curl up smoothly, squeeze biceps, lower with control.'], caution: 'Avoid swinging hips or lifting elbows forward.' },
+              { name: 'Hammer Dumbbell Curl', sets: 2, reps: '12–15', intensity: 'Moderate', primary: 'Brachialis & Forearms', secondary: ['Biceps'], anim: 'bicep_curl', cues: ['Hold dumbbells with neutral palms-facing-in grip.', 'Curl vertically without twisting wrists.'], caution: 'Keep wrists straight and elbows stationary.' },
+              { name: 'Lying Leg Curl', sets: 3, reps: '15', intensity: 'Moderate', primary: 'Hamstrings', secondary: ['Calves'], anim: 'leg_curl', cues: ['Align knees just off the edge of the bench pad.', 'Curl heels toward glutes, squeeze hamstrings, lower slowly.'], caution: 'Keep hips pressed down into the bench—do not lift butt.' }
+            ]
+          },
+          {
+            id: 'w1-d6',
+            label: 'Day 6: Outdoor Bodyweight',
+            focus: 'Push-ups, Squats & Core Conditioning',
+            stretchCat: ['Core & Outdoor', 'Legs & Lower', 'Push & Chest'],
+            exercises: [
+              { name: 'Knee / Full Push-ups', sets: 4, reps: '5 (20 Total)', intensity: 'Bodyweight', primary: 'Chest', secondary: ['Triceps', 'Core'], anim: 'pushup', cues: ['Place hands slightly wider than shoulders, elbows angled at 45°.', 'Lower chest near ground while keeping body rigid.'], caution: 'Do not let hips sag toward the ground.' },
+              { name: 'Bodyweight Squats', sets: 3, reps: '12–15', intensity: 'Bodyweight', primary: 'Quads & Glutes', secondary: ['Hamstrings', 'Core'], anim: 'squat', cues: ['Stand shoulder-width apart, push hips back as if sitting in a chair.', 'Descend until thighs are parallel to floor, chest upright.'], caution: 'Keep knees tracking in line with toes—do not let knees cave inward.' },
+              { name: 'Forearm Plank', sets: 4, reps: '30 Secs', intensity: 'Isometric', primary: 'Core / Abs', secondary: ['Shoulders', 'Glutes'], anim: 'plank', cues: ['Elbows directly under shoulders, body in a straight line.', 'Brace abs and squeeze glutes throughout hold.'], caution: 'Stop set if lower back begins to sag or ache.' },
+              { name: 'Ab Crunches', sets: 4, reps: '15', intensity: 'Bodyweight', primary: 'Upper Abs', secondary: ['Obliques'], anim: 'crunch', cues: ['Knees bent, fingertips resting lightly beside ears.', 'Curl shoulder blades off floor while exhaling hard.'], caution: 'Never pull on your neck with your hands.' }
+            ]
+          },
+          {
+            id: 'w1-rest',
+            label: 'Day 3 & 7: Rest & Recovery',
+            focus: 'Muscle Repair & Sleep',
+            isRest: true,
+            stretchCat: ['Pull & Upper', 'Core & Outdoor'],
+            exercises: []
+          }
+        ]
+      },
+
+      month1: {
+        id: 'month1',
+        tabTitle: 'Month 1: Double Split',
+        badge: 'WEEKS 2–5 • 6 DAYS/WEEK',
+        title: 'First Month Beginner Plan (Double Body Part Split)',
+        subtitle: 'Train two complementary muscle groups per day, 6 days a week (Sunday rest). Build volume tolerance and strict technique.',
+        rules: ['Repeat this 6-day cycle for Weeks 1–4 of Month 1', 'Keep session length 50–70 minutes', 'Moderate weights—focus on mind-muscle connection', 'Finish every workout with Dead Hang stretches'],
+        days: [
+          {
+            id: 'm1-d1',
+            label: 'Day 1 & 4: Chest & Shoulders',
+            focus: 'Pecs, Front/Side Delts & Upper Traps',
+            stretchCat: ['Push & Chest', 'Pull & Upper'],
+            exercises: [
+              { name: 'Flat Bench Press', sets: 3, reps: '10–15', intensity: 'Moderate', primary: 'Chest', secondary: ['Front Delts', 'Triceps'], anim: 'bench_press', cues: ['Grip slightly wider than shoulder width, feet planted flat.', 'Lower bar to mid-chest, press up smoothly while exhaling.'], caution: 'Do not bounce the bar off your chest or flare elbows to 90°.' },
+              { name: 'Incline Dumbbell Press (25°)', sets: 2, reps: '10–12', intensity: 'Moderate', primary: 'Upper Chest', secondary: ['Front Delts', 'Triceps'], anim: 'incline_press', cues: ['Use a low 25° incline angle to isolate upper pecs.', 'Press dumbbells up in a slight arc without clanking them.'], caution: 'Higher angles (45°+) shift too much load onto front shoulders.' },
+              { name: 'Bent-Arm Pec Deck Fly', sets: 2, reps: '10–15', intensity: 'Moderate', primary: 'Inner & Mid Chest', secondary: ['Front Delts'], anim: 'fly', cues: ['Adjust seat so handles align with mid-chest, keep soft elbow bend.', 'Bring handles together and squeeze chest for 1 second.'], caution: 'Do not let arms travel far behind torso on the return.' },
+              { name: 'Bent-Arm Dumbbell Pullover', sets: 2, reps: '10–12', intensity: 'Moderate', primary: 'Chest & Lats', secondary: ['Serratus', 'Triceps'], anim: 'pullover', cues: ['Lie across or along flat bench holding one dumbbell overhead.', 'Lower behind head with slight elbow bend until chest stretches.'], caution: 'Keep core braced so lower back does not hyperextend.' },
+              { name: 'Front Military Press', sets: 3, reps: '10–12', intensity: 'Moderate', primary: 'Front & Side Delts', secondary: ['Triceps', 'Core'], anim: 'overhead_press', cues: ['Grip bar just outside shoulder width, press straight overhead.', 'Lower to upper chest/chin level with control.'], caution: 'Always press in front of face—never behind the neck.' },
+              { name: 'Dumbbell Side Lateral Raise', sets: 2, reps: '10–12', intensity: 'Light-Mod', primary: 'Side Delts', secondary: ['Upper Traps'], anim: 'lateral_raise', cues: ['Lead with elbows up to shoulder height.', 'Pause briefly at top before lowering slowly.'], caution: 'Avoid using body momentum or shrugging traps.' },
+              { name: 'Barbell Upright Row', sets: 3, reps: '10–15', intensity: 'Moderate', primary: 'Side Delts & Traps', secondary: ['Biceps'], anim: 'upright_row', cues: ['Hold barbell shoulder-width apart, pull up to lower chest level.', 'Keep elbows higher than wrists throughout the pull.'], caution: 'Do not pull bar above upper chest to avoid shoulder impingement.' }
+            ]
+          },
+          {
+            id: 'm1-d2',
+            label: 'Day 2 & 5: Arms & Abs',
+            focus: 'Biceps, Triceps, Forearms & Core',
+            stretchCat: ['Push & Arms', 'Pull & Arms', 'Core & Outdoor'],
+            exercises: [
+              { name: 'Barbell Curl', sets: 3, reps: '12', intensity: 'Moderate', primary: 'Biceps', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['Grip straight or EZ bar at shoulder width.', 'Curl smoothly while keeping elbows locked by your ribs.'], caution: 'Do not lean backward to swing heavy weight up.' },
+              { name: 'Alternate Dumbbell Curl', sets: 2, reps: '12 / arm', intensity: 'Moderate', primary: 'Biceps', secondary: ['Brachialis', 'Forearms'], anim: 'bicep_curl', cues: ['Supinate (turn palm up) as you curl each dumbbell.', 'Complete one arm fully before starting the other.'], caution: 'Keep shoulders level—do not dip torso side-to-side.' },
+              { name: 'V-Bar Tricep Pushdown', sets: 3, reps: '10–12', intensity: 'Moderate', primary: 'Triceps', secondary: ['Forearms'], anim: 'tricep_pushdown', cues: ['Slight forward lean, elbows pinned tightly to sides.', 'Extend fully at bottom and squeeze triceps hard.'], caution: 'Keep wrists neutral and avoid rolling shoulders forward.' },
+              { name: 'Seated Barbell French Press', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Triceps Long Head', secondary: ['Core'], anim: 'skullcrusher', cues: ['Sit with back support, hold EZ/straight bar overhead.', 'Lower bar behind head by bending only at elbows, then extend.'], caution: 'Keep elbows pointing straight up—do not let them flare wide.' },
+              { name: 'Barbell Wrist Curl', sets: 3, reps: '15', intensity: 'Light-Mod', primary: 'Forearm Flexors', secondary: ['Grip'], anim: 'wrist_curl', cues: ['Rest forearms on bench or thighs with palms facing up.', 'Curl wrists upward smoothly for high-rep burn.'], caution: 'Use light weight to protect wrist tendons.' },
+              { name: 'Single-Leg Lying Raises', sets: 2, reps: '20 / leg', intensity: 'Bodyweight', primary: 'Lower Abs', secondary: ['Hip Flexors'], anim: 'leg_raise', cues: ['Alternate raising one leg at a time while keeping other hovering.', 'Exhale as each leg rises.'], caution: 'Press lower back firmly into mat.' },
+              { name: 'Knee-High Crunches', sets: 2, reps: '12–15', intensity: 'Bodyweight', primary: 'Upper Abs', secondary: ['Core'], anim: 'crunch', cues: ['Raise knees to 90° tabletop position.', 'Crunch ribs toward pelvis and pause at peak contraction.'], caution: 'Do not yank head forward with hands.' }
+            ]
+          },
+          {
+            id: 'm1-d3',
+            label: 'Day 3 & 6: Back & Legs',
+            focus: 'Lats, Mid-Back, Traps, Quads, Hamstrings & Calves',
+            stretchCat: ['Pull & Back', 'Legs & Lower', 'Pull & Upper'],
+            exercises: [
+              { name: 'Lat Pulldown', sets: 3, reps: '10–12', intensity: 'Moderate', primary: 'Lats', secondary: ['Biceps', 'Rear Delts'], anim: 'lat_pulldown', cues: ['Wide overhand grip, drive elbows down toward hips.', 'Touch upper chest and stretch lats fully at top.'], caution: 'Avoid excessive backward swinging.' },
+              { name: 'Seated V-Bar Mid Row', sets: 2, reps: '10–12', intensity: 'Moderate', primary: 'Mid-Back & Rhomboids', secondary: ['Lats', 'Biceps'], anim: 'row', cues: ['Sit tall with chest proud, pull V-bar to navel.', 'Squeeze shoulder blades together for 1 second.'], caution: 'Keep lower back straight—never slump forward.' },
+              { name: 'Barbell Shrugs', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Upper Traps', secondary: ['Forearms'], anim: 'shrugs', cues: ['Elevate shoulders vertically toward ears.', 'Hold peak contraction for 1 full second.'], caution: 'Keep arms straight; do not bend elbows to lift.' },
+              { name: 'Barbell / Bodyweight Squats', sets: 3, reps: '12–15', intensity: 'Moderate', primary: 'Quads & Glutes', secondary: ['Hamstrings', 'Core'], anim: 'squat', cues: ['Bar resting on upper traps (or bodyweight), chest upright.', 'Break at hips and knees simultaneously to parallel depth.'], caution: 'Keep heels flat on floor and knees aligned over toes.' },
+              { name: 'Leg Press', sets: 2, reps: '12–15', intensity: 'Moderate', primary: 'Quads', secondary: ['Glutes'], anim: 'leg_press', cues: ['Controlled 2-second descent, explosive press up.', 'Stop just before knees fully lock out.'], caution: 'Do not let hips curl upward off the seat pad.' },
+              { name: 'Lying Leg Curl', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Hamstrings', secondary: ['Calves'], anim: 'leg_curl', cues: ['Smooth curling motion without jerking weight stack.', 'Control the lowering phase for 2–3 seconds.'], caution: 'Keep pelvis flat against bench.' },
+              { name: 'Standing Calf Raise', sets: 3, reps: '15–20', intensity: 'Moderate', primary: 'Calves (Gastrocnemius)', secondary: ['Ankles'], anim: 'calf_raise', cues: ['Pause at bottom for deep calf stretch, rise onto big toes.', 'Hold peak squeeze at top for 1 second.'], caution: 'Do not bounce rapidly at the bottom.' }
+            ]
+          },
+          {
+            id: 'm1-rest',
+            label: 'Day 7 (Sun): Rest Day',
+            focus: 'Full Recovery & Sleep',
+            isRest: true,
+            stretchCat: ['Pull & Upper', 'Legs & Lower'],
+            exercises: []
+          }
+        ]
+      },
+
+      month2: {
+        id: 'month2',
+        tabTitle: 'Month 2: Single Split',
+        badge: 'WEEKS 6–9 • FAILURE SETS',
+        title: 'Second Month Muscle-Building Plan (Single Body Part Split)',
+        subtitle: 'Shift to 1 major muscle group per day with Thursday & Sunday rest days. Push the final 1–2 sets of compound lifts to muscular failure.',
+        rules: ['Warm up ONLY the muscle group trained that day', 'Increase weight on last 1–2 sets to reach failure at target reps', 'Pre-workout meal 2–2.5h prior; post-workout shake/carbs within 30m', 'Thursday & Sunday are mandatory recovery days'],
+        days: [
+          {
+            id: 'm2-d1',
+            label: 'Day 1 (Mon): Chest & Abs',
+            focus: 'Upper/Mid/Lower Chest + Complete Core',
+            stretchCat: ['Push & Chest', 'Core & Outdoor', 'Pull & Upper'],
+            exercises: [
+              { name: 'Incline Dumbbell Press (30°→40°)', sets: 4, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Upper Chest', secondary: ['Front Delts', 'Triceps'], anim: 'incline_press', cues: ['Do 2 warm-up/feeder sets at 30°, then 2 heavy failure sets at 40°.', 'Control descent and drive dumbbells up smoothly.'], caution: 'Keep shoulder blades retracted into bench pad.' },
+              { name: 'Flat Bench Press', sets: 3, reps: '8–10', intensity: 'Last 2 Failure', primary: 'Mid Chest', secondary: ['Triceps', 'Front Delts'], anim: 'bench_press', cues: ['1 moderate set + 2 heavy failure sets.', 'Touch mid-chest lightly and press powerfully.'], caution: 'Use a spotter or safety pins on heavy failure sets.' },
+              { name: 'Incline Dumbbell Fly', sets: 3, reps: '12–15', intensity: 'Last 1 Failure', primary: 'Upper & Inner Chest', secondary: ['Front Delts'], anim: 'fly', cues: ['Maintain fixed slight bend in elbows like hugging a tree.', 'Stretch pecs comfortably at bottom, squeeze at top.'], caution: 'Do not overstretch shoulders at the bottom.' },
+              { name: 'Machine Chest Press', sets: 2, reps: '15', intensity: 'Moderate Pump', primary: 'Chest', secondary: ['Triceps'], anim: 'bench_press', cues: ['Continuous tension—do not rest weight stack between reps.', 'Focus on hard chest contraction.'], caution: 'Keep shoulders down away from ears.' },
+              { name: 'Superset: Cross-Bench Pullover + Cable Crossover', sets: 2, reps: '12 + 15', intensity: 'Superset', primary: 'Chest & Serratus', secondary: ['Lats', 'Front Delts'], anim: 'pullover', cues: ['Perform 12 Pullovers immediately followed by 15 Cable Crossovers.', 'Rest 90s after completing both exercises.'], caution: 'Keep hips low during cross-bench pullovers for deep ribcage stretch.' },
+              { name: 'Decline Sit-Ups', sets: 3, reps: '15', intensity: 'Bodyweight', primary: 'Upper & Mid Abs', secondary: ['Hip Flexors'], anim: 'crunch', cues: ['Hook feet securely, curl torso up smoothly.', 'Lower under control without slamming back onto bench.'], caution: 'Stop short of lying completely flat to keep tension on abs.' },
+              { name: 'Bench Lying Leg Raises', sets: 3, reps: '15–20', intensity: 'Bodyweight', primary: 'Lower Abs', secondary: ['Hip Flexors'], anim: 'leg_raise', cues: ['Hold bench edges behind head for stability.', 'Raise straight/soft-knee legs smoothly and lower slowly.'], caution: 'Do not let heels drop below bench level if lower back lifts.' },
+              { name: 'Lying Side Crunches w/ Leg Raise', sets: 2, reps: '20 / side', intensity: 'Bodyweight', primary: 'Obliques', secondary: ['Abs'], anim: 'crunch', cues: ['Lie on side, lift legs and torso together toward hip.', 'Squeeze side waist firmly on every rep.'], caution: 'Avoid pulling on neck.' }
+            ]
+          },
+          {
+            id: 'm2-d2',
+            label: 'Day 2 (Tue): Back & Traps',
+            focus: 'Back Width, Thickness & Upper Traps',
+            stretchCat: ['Pull & Back', 'Pull & Upper'],
+            exercises: [
+              { name: 'Lat Pulldown', sets: 4, reps: '8–12', intensity: 'Last 2 Failure', primary: 'Lats (Width)', secondary: ['Biceps', 'Teres Major'], anim: 'lat_pulldown', cues: ['2 feeder sets + 2 heavy sets to failure.', 'Pull elbows down toward pockets and pause at chest.'], caution: 'Do not use momentum by rocking way back.' },
+              { name: 'Barbell Bent-Over Row', sets: 3, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Mid & Upper Back', secondary: ['Lats', 'Rear Delts', 'Biceps'], anim: 'row', cues: ['Hinge torso to ~45° with flat neutral spine.', 'Pull barbell into lower stomach/hips and squeeze back.'], caution: 'Keep core tight and spine flat—never round lower back.' },
+              { name: 'One-Arm Dumbbell Row', sets: 2, reps: '12 / arm', intensity: 'Moderate-Heavy', primary: 'Lats & Mid-Back', secondary: ['Biceps', 'Rear Delts'], anim: 'row', cues: ['Brace one hand and knee on flat bench.', 'Pull dumbbell toward hip pocket in a sweeping arc.'], caution: 'Do not twist torso upward to heave weight.' },
+              { name: 'Seated V-Bar Mid Row', sets: 3, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Rhomboids & Mid-Back', secondary: ['Lats', 'Biceps'], anim: 'row', cues: ['Keep chest high, pull handle to sternum/upper abs.', 'Hold 1s peak contraction.'], caution: 'Control return so shoulders do not yank forward.' },
+              { name: 'Barbell Shrugs', sets: 3, reps: '10–15', intensity: 'Last 2 Failure', primary: 'Upper Traps', secondary: ['Forearms'], anim: 'shrugs', cues: ['Heavy shrug straight up toward ears, 1s pause at top.', 'Use wrist straps if grip fatigues early.'], caution: 'Keep neck neutral—do not jut chin forward.' }
+            ]
+          },
+          {
+            id: 'm2-d3',
+            label: 'Day 3 (Wed): Legs',
+            focus: 'Quads, Hamstrings, Glutes & Calves',
+            stretchCat: ['Legs & Lower'],
+            exercises: [
+              { name: 'Leg Extension', sets: 4, reps: '10–15', intensity: 'Last 2 Failure', primary: 'Quads (Pre-Exhaust)', secondary: [], anim: 'leg_extension', cues: ['Align knee joint with machine pivot point.', 'Extend fully, squeeze quads hard for 1s, lower slowly.'], caution: 'Do not kick weight up explosively.' },
+              { name: 'Barbell Back Squat', sets: 4, reps: '10–16', intensity: 'Last 2 Failure', primary: 'Quads & Glutes', secondary: ['Hamstrings', 'Core', 'Lower Back'], anim: 'squat', cues: ['Brace core, descend to parallel or slightly below.', 'Drive up through mid-foot/heels while keeping chest proud.'], caution: 'Use squat rack safety bars; never let knees cave inward.' },
+              { name: 'Leg Press', sets: 3, reps: '10–16', intensity: 'Last 2 Failure', primary: 'Quads & Glutes', secondary: ['Hamstrings'], anim: 'leg_press', cues: ['Full controlled depth without tailbone lifting off pad.', 'Press smoothly without locking knees at top.'], caution: 'Never place hands on knees to push during failure sets.' },
+              { name: 'Lying Leg Curl', sets: 4, reps: '10–15', intensity: 'Last 2 Failure', primary: 'Hamstrings', secondary: ['Calves'], anim: 'leg_curl', cues: ['Curl pad all the way to glutes, 3-second negative.', 'Push final 2 sets to hamstring failure.'], caution: 'Keep hips glued to pad.' },
+              { name: 'Single-Leg Toe Press (on Leg Press)', sets: 3, reps: '20–25 / leg', intensity: 'To Failure', primary: 'Calves', secondary: ['Ankles'], anim: 'calf_raise', cues: ['Place ball of one foot on bottom edge of leg press sled.', 'Full stretch + full tiptoe extension per leg.'], caution: 'Keep knee slightly soft (not hyperextended) during calf presses.' },
+              { name: 'Standing Calf Raise', sets: 3, reps: '20', intensity: 'Moderate-Heavy', primary: 'Calves', secondary: [], anim: 'calf_raise', cues: ['Slow tempo with 1-second pause at both bottom and top.'], caution: 'Avoid bouncing.' }
+            ]
+          },
+          {
+            id: 'm2-d4',
+            label: 'Day 4 (Thu): Rest Day',
+            focus: 'Mid-Week Recovery',
+            isRest: true,
+            stretchCat: ['Legs & Lower', 'Pull & Back'],
+            exercises: []
+          },
+          {
+            id: 'm2-d5',
+            label: 'Day 5 (Fri): Arms (Supersets)',
+            focus: 'High-Intensity Bicep, Tricep & Forearm Supersets',
+            stretchCat: ['Push & Arms', 'Pull & Arms', 'Pull & Upper'],
+            exercises: [
+              { name: 'SS1: Barbell Curl + Straight-Bar Pushdown', sets: 4, reps: '8–12 each', intensity: 'Last 2 Failure', primary: 'Biceps & Triceps', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['Do 8–12 Barbell Curls, immediately do 8–12 Tricep Pushdowns.', 'Keep elbows pinned on both movements.'], caution: 'Do not swing torso during curls.' },
+              { name: 'SS2: 60° Incline DB Curl + EZ-Bar Skullcrusher', sets: 3, reps: '8–12 each', intensity: 'Last 1 Failure', primary: 'Bicep Long Head & Triceps', secondary: ['Forearms'], anim: 'skullcrusher', cues: ['Stretch biceps at bottom of 60° incline bench, then superset with Skullcrushers.'], caution: 'Lower EZ-bar behind forehead safely with controlled elbows.' },
+              { name: 'SS3: 1-Arm Hammer Curl + 1-Arm Overhead Ext', sets: 3, reps: '8–10 / arm', intensity: 'Last 2 Failure', primary: 'Brachialis & Tricep Long Head', secondary: ['Forearms'], anim: 'overhead_ext', cues: ['Unilateral isolation superset—fix elbow position on overhead extensions.'], caution: 'Use free hand to brace working arm if needed.' },
+              { name: 'SS4: Barbell Wrist Curl + Reverse Wrist Curl', sets: 2, reps: '20 each', intensity: 'Pump Superset', primary: 'Forearm Flexors & Extensors', secondary: ['Grip'], anim: 'wrist_curl', cues: ['20 palms-up wrist curls immediately into 20 palms-down reverse curls.'], caution: 'Use light weight to prevent tendonitis.' }
+            ]
+          },
+          {
+            id: 'm2-d6',
+            label: 'Day 6 (Sat): Shoulders & Abs',
+            focus: '3D Delts (Front, Side, Rear) + Core',
+            stretchCat: ['Push & Chest', 'Core & Outdoor'],
+            exercises: [
+              { name: 'Standing One-Arm Dumbbell Press', sets: 3, reps: '8–12 / arm', intensity: 'Last 2 Failure', primary: 'Front & Side Delts', secondary: ['Triceps', 'Core'], anim: 'overhead_press', cues: ['Brace core tightly to prevent leaning sideways.', 'Press vertically overhead one arm at a time.'], caution: 'Do not hyperextend lower back.' },
+              { name: 'Front Military Press', sets: 3, reps: '8–10', intensity: 'Last 2 Failure', primary: 'Front & Side Delts', secondary: ['Triceps'], anim: 'overhead_press', cues: ['Strict overhead barbell press from upper chest.', 'Push final 2 sets to failure.'], caution: 'Keep wrists stacked directly over elbows.' },
+              { name: 'One-Arm Dumbbell Side Lateral Raise', sets: 3, reps: '8–12 / arm', intensity: 'Last 2 Failure', primary: 'Side Delts', secondary: ['Upper Traps'], anim: 'lateral_raise', cues: ['Hold rack with non-working hand, lean slightly, raise dumbbell to shoulder height.'], caution: 'Control the descent—do not drop weight.' },
+              { name: 'Reverse Pec Deck Fly', sets: 4, reps: '12–15', intensity: 'Moderate', primary: 'Rear Delts', secondary: ['Rhomboids', 'Mid Traps'], anim: 'fly', cues: ['Sit facing pad, push handles backward with soft elbows.', 'Focus on rear shoulder squeeze rather than pinching traps.'], caution: 'Keep shoulders depressed (down).' },
+              { name: 'Front Dumbbell Raise', sets: 2, reps: '12', intensity: 'Moderate', primary: 'Front Delts', secondary: ['Upper Chest'], anim: 'lateral_raise', cues: ['Raise dumbbells alternately or together to eye level.', 'Lower slowly without swinging.'], caution: 'Avoid lifting above eye level.' },
+              { name: 'Bench V Knee-Ups + Plank + High-Knee Crunch', sets: 3, reps: '20 / 45s / 20', intensity: 'Core Circuit', primary: 'Full Abs & Core', secondary: ['Hip Flexors'], anim: 'crunch', cues: ['3×20–25 V Knee-Ups, 3×30–60s Forearm Plank, 3×15–20 High-Knee Crunches.'], caution: 'Exhale forcefully on every ab contraction.' }
+            ]
+          },
+          {
+            id: 'm2-d7',
+            label: 'Day 7 (Sun): Rest Day',
+            focus: 'Complete Recovery',
+            isRest: true,
+            stretchCat: ['Push & Chest', 'Pull & Upper'],
+            exercises: []
+          }
+        ]
+      },
+
+      month3: {
+        id: 'month3',
+        tabTitle: 'Month 3: Specialized',
+        badge: 'WEEKS 10–13 • 6-DAY SPLIT',
+        title: 'Third Month Specialized Split (Quads & Hams Split + Pre-Exhaust)',
+        subtitle: 'Legs split into dedicated Quads (Wed) and Hamstrings/Calves (Fri) days, chest pre-exhausted with pullovers, and arms trained twice weekly.',
+        rules: ['Start sets 1–2 moderate, push final 2–3 sets to muscular failure', 'Legs split into separate Quads and Hamstrings/Calves days', 'High reps (25–35) with full stretch-pause on Calves', 'Sunday is full recovery & meal-prep day'],
+        days: [
+          {
+            id: 'm3-d1',
+            label: 'Day 1 (Mon): Chest, Triceps & Abs',
+            focus: 'Pre-Exhaust Chest + Tricep Sweep + Abs',
+            stretchCat: ['Push & Chest', 'Push & Arms', 'Core & Outdoor'],
+            exercises: [
+              { name: 'Dumbbell Pullover (Pre-Exhaust)', sets: 4, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Chest & Serratus', secondary: ['Lats', 'Triceps'], anim: 'pullover', cues: ['Opens ribcage and pre-stretches pecs before heavy pressing.', '2 moderate sets + 2 failure sets.'], caution: 'Keep slight bend in elbows throughout.' },
+              { name: 'Flat Bench Dumbbell Press', sets: 4, reps: '10–12', intensity: 'Last 3 Failure', primary: 'Mid Chest', secondary: ['Front Delts', 'Triceps'], anim: 'bench_press', cues: ['1 warm-up/feeder set + 3 heavy failure sets.', 'Press dumbbells smoothly and squeeze pecs at top.'], caution: 'Have a spotter hand off heavy dumbbells.' },
+              { name: '35° Incline Barbell Bench Press', sets: 3, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Upper Chest', secondary: ['Front Delts', 'Triceps'], anim: 'incline_press', cues: ['Lower barbell to upper chest (clavicle area) and drive up.'], caution: 'Keep wrists straight and elbows tucked at 45°.' },
+              { name: 'Pec Deck Fly', sets: 3, reps: '12–15', intensity: 'Moderate-Heavy', primary: 'Inner Chest', secondary: ['Front Delts'], anim: 'fly', cues: ['1-second peak squeeze on every rep.'], caution: 'Do not overextend shoulders backward.' },
+              { name: 'Superset: Weighted Push-ups + Cable Crossover', sets: 2, reps: '12–15 each', intensity: 'Finisher Superset', primary: 'Full Chest', secondary: ['Triceps', 'Core'], anim: 'pushup', cues: ['12–15 plate-loaded push-ups right into 12–15 cable crossovers.'], caution: 'Keep core braced during weighted push-ups.' },
+              { name: 'Straight-Bar Pushdown + 1-Arm Overhead Ext', sets: 4, reps: '10–12 / 12–15', intensity: 'Tricep Block', primary: 'All 3 Tricep Heads', secondary: ['Forearms'], anim: 'tricep_pushdown', cues: ['4 sets Pushdowns (10–12) followed by 3 sets 1-Arm Overhead Ext (12–15/arm).'], caution: 'Pin elbows on pushdowns; keep elbow vertical on overhead ext.' },
+              { name: 'Lying Leg Raises + Decline Sit-Ups', sets: 4, reps: '15 + 15', intensity: 'Core Finisher', primary: 'Lower & Upper Abs', secondary: ['Hip Flexors'], anim: 'leg_raise', cues: ['4×15 Lying Leg Raises + 3×15 Decline Sit-Ups.'], caution: 'Controlled tempo—no momentum.' }
+            ]
+          },
+          {
+            id: 'm3-d2',
+            label: 'Day 2 (Tue): Back & Biceps',
+            focus: 'Heavy Rowing Thickness + Bicep Peak',
+            stretchCat: ['Pull & Back', 'Pull & Arms', 'Pull & Upper'],
+            exercises: [
+              { name: 'Lat Pulldown', sets: 4, reps: '10–12', intensity: 'Last 2 Failure', primary: 'Lats', secondary: ['Biceps', 'Rear Delts'], anim: 'lat_pulldown', cues: ['2 feeder sets + 2 heavy failure sets to upper chest.'], caution: 'Do not lean back excessively.' },
+              { name: 'T-Bar Row (V-Handle)', sets: 3, reps: '10–12', intensity: 'Heavy', primary: 'Mid-Back & Lats', secondary: ['Rear Delts', 'Biceps'], anim: 'row', cues: ['Keep chest up, spine neutral, knees bent.', 'Pull weight plates toward lower chest and squeeze back.'], caution: 'Never round lower back when lifting bar off floor.' },
+              { name: 'Barbell Bent-Over Row', sets: 3, reps: '10–12', intensity: 'Heavy', primary: 'Upper & Mid Back', secondary: ['Lats', 'Biceps', 'Lower Back'], anim: 'row', cues: ['Overhand shoulder-width grip, pull to lower abs.'], caution: 'Maintain rigid neutral spine.' },
+              { name: 'Superset: Hammer Mid Row + 1-Arm DB Row', sets: 2, reps: '12–15 each', intensity: 'Back Superset', primary: 'Lats & Rhomboids', secondary: ['Biceps'], anim: 'row', cues: ['Neutral-grip seated row immediately into 1-Arm Dumbbell Rows.'], caution: 'Full stretch forward without rounding spine.' },
+              { name: 'Straight-Bar Cable Curl + Both-Arm Hammer Curl', sets: 3, reps: '10–12 each', intensity: 'Bicep Finisher', primary: 'Biceps & Brachialis', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['3×10–12 Cable Curls + 2×10–12 Simultaneous Hammer Curls.'], caution: 'Keep elbows pinned at sides.' }
+            ]
+          },
+          {
+            id: 'm3-d3',
+            label: 'Day 3 (Wed): Quads Focus',
+            focus: 'Dedicated Anterior Thigh Volume',
+            stretchCat: ['Legs & Lower'],
+            exercises: [
+              { name: 'Leg Extension', sets: 4, reps: '12–15', intensity: 'Warm-up + Pump', primary: 'Quads (Rectus Femoris)', secondary: [], anim: 'leg_extension', cues: ['1-second isometric squeeze at top of each rep.'], caution: 'Controlled negative.' },
+              { name: 'Barbell Back Squat', sets: 4, reps: '12–15', intensity: 'Last 3 Failure', primary: 'Quads & Glutes', secondary: ['Core', 'Hamstrings'], anim: 'squat', cues: ['1 warm-up set + 3 challenging sets to failure.', 'Keep chest lifted and drive through heels.'], caution: 'Use safety pins and maintain neutral spine.' },
+              { name: 'Dumbbell Front / Goblet Squat', sets: 3, reps: '15–18', intensity: 'High-Rep Burn', primary: 'Quads (Vastus Medialis)', secondary: ['Core', 'Glutes'], anim: 'squat', cues: ['Hold dumbbell vertically at chest, upright torso, deep squat.'], caution: 'Keep elbows tucked inside knees at bottom.' },
+              { name: 'Superset: Leg Press + Duck Press (Wide Outward)', sets: 2, reps: '12–15 each', intensity: 'Quad Superset', primary: 'Outer & Inner Quads', secondary: ['Adductors', 'Glutes'], anim: 'leg_press', cues: ['12–15 standard shoulder-width Leg Press immediately into 12–15 wide-stance toes-out Duck Press.'], caution: 'Never lock knees at top; keep lower back flat on pad.' }
+            ]
+          },
+          {
+            id: 'm3-d4',
+            label: 'Day 4 (Thu): Biceps, Triceps & Abs',
+            focus: 'Dedicated Arm Specialization + Core',
+            stretchCat: ['Push & Arms', 'Pull & Arms', 'Core & Outdoor'],
+            exercises: [
+              { name: 'Barbell Curl', sets: 4, reps: '10–12', intensity: 'Heavy', primary: 'Biceps', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['Strict form, full extension at bottom, peak squeeze at top.'], caution: 'No lower-back swing.' },
+              { name: '70° High-Incline Alternate DB Curl', sets: 3, reps: '10–12', intensity: 'Stretch Focus', primary: 'Bicep Long Head', secondary: ['Forearms'], anim: 'bicep_curl', cues: ['Set bench to steep 70°, let arms hang straight down for deep stretch.'], caution: 'Keep upper arms perpendicular to floor.' },
+              { name: 'Steep Close-Grip Barbell Preacher Curl', sets: 3, reps: '10–12', intensity: 'Peak Isolation', primary: 'Bicep Short Head', secondary: ['Brachialis'], anim: 'bicep_curl', cues: ['Use steep vertical side of preacher pad, close grip.', 'Do not hyperextend elbows at bottom.'], caution: 'Stop just shy of full elbow lockout at bottom.' },
+              { name: 'Bench Dips Behind Hips', sets: 4, reps: '12–15', intensity: 'Bodyweight / Weighted', primary: 'Triceps', secondary: ['Front Delts', 'Chest'], anim: 'tricep_pushdown', cues: ['Hands on bench behind hips, lower until elbows reach 90°, press up.'], caution: 'Do not dip too deep below 90° to protect anterior shoulders.' },
+              { name: 'Overhead Rope Ext + EZ-Bar Skullcrusher', sets: 3, reps: '12–15 each', intensity: 'Tricep Volume', primary: 'All 3 Tricep Heads', secondary: [], anim: 'skullcrusher', cues: ['3×12–15 Overhead Rope Extension + 3×12–15 Lying EZ-Bar Skullcrusher.'], caution: 'Keep elbows tucked inward.' },
+              { name: 'Barbell Wrist Curl + Abs & Planks', sets: 3, reps: '15 / 30s', intensity: 'Forearm & Core', primary: 'Forearms & Abs', secondary: ['Core'], anim: 'plank', cues: ['Barbell Wrist Curls + Lying Leg Raises, Decline Sit-Ups & 2×30s Planks.'], caution: 'Maintain steady breathing.' }
+            ]
+          },
+          {
+            id: 'm3-d5',
+            label: 'Day 5 (Fri): Hamstrings & Calves',
+            focus: 'Posterior Chain + High-Rep Calf Growth',
+            stretchCat: ['Legs & Lower'],
+            exercises: [
+              { name: 'Lying Leg Curl', sets: 4, reps: '15–20', intensity: 'High-Rep Burn', primary: 'Hamstrings', secondary: ['Calves'], anim: 'leg_curl', cues: ['Full range of motion with 1-second squeeze at top.'], caution: 'Keep hips pressed flat into bench.' },
+              { name: 'Walking / Stationary Lunges', sets: 3, reps: '12 / leg', intensity: 'Moderate-Heavy', primary: 'Hamstrings & Glutes', secondary: ['Quads', 'Core'], anim: 'lunge', cues: ['Take a long stride to emphasize hamstrings and glutes.', 'Lower rear knee gently toward floor, push through front heel.'], caution: 'Keep front knee tracking over ankle, torso upright.' },
+              { name: 'Barbell Stiff-Leg Deadlift', sets: 3, reps: '10–15', intensity: 'Stretch Focus', primary: 'Hamstrings & Glutes', secondary: ['Lower Back', 'Forearms'], anim: 'deadlift', cues: ['Keep knees softly unlocked, push hips straight back while sliding bar down thighs.', 'Feel deep hamstring stretch at mid-shin, drive hips forward.'], caution: 'Keep spine completely flat—never round lower back.' },
+              { name: 'Both-Leg Toe Press (on Leg Press)', sets: 4, reps: '30–35', intensity: 'High-Rep Calf', primary: 'Calves', secondary: [], anim: 'calf_raise', cues: ['Full ankle stretch at bottom, full contraction at top for 30–35 reps.'], caution: 'Keep knees softly unlocked.' },
+              { name: 'Single-Leg Standing Calf Raise', sets: 3, reps: '25 / leg', intensity: 'Unilateral Calf', primary: 'Calves (Gastrocnemius)', secondary: ['Ankles'], anim: 'calf_raise', cues: ['Hold dumbbell in one hand, balance with other, 25 controlled reps per leg.'], caution: 'Full pause at bottom—no bouncing.' }
+            ]
+          },
+          {
+            id: 'm3-d6',
+            label: 'Day 6 (Sat): Shoulders, Traps & Abs',
+            focus: 'Complete Delt Cannonballs + Traps + Core',
+            stretchCat: ['Push & Chest', 'Pull & Upper', 'Core & Outdoor'],
+            exercises: [
+              { name: 'Seated Both-Arm Dumbbell Press', sets: 4, reps: '10–12', intensity: 'Heavy', primary: 'Front & Side Delts', secondary: ['Triceps'], anim: 'overhead_press', cues: ['Full back support, press dumbbells smoothly overhead.'], caution: 'Do not bang dumbbells together at top.' },
+              { name: 'Front Military Press', sets: 3, reps: '10–12', intensity: 'Moderate-Heavy', primary: 'Front Delts', secondary: ['Side Delts', 'Triceps'], anim: 'overhead_press', cues: ['Strict barbell overhead press to upper chest.'], caution: 'Brace core and glutes.' },
+              { name: 'Both-Arm Dumbbell Side Lateral Raise', sets: 3, reps: '12–15', intensity: 'Strict Form', primary: 'Side Delts', secondary: ['Traps'], anim: 'lateral_raise', cues: ['Raise both dumbbells simultaneously to shoulder level with soft elbows.'], caution: 'No torso swinging.' },
+              { name: 'Bent-Over DB Rear Lateral + Reverse Pec Deck', sets: 3, reps: '12–15 / 15', intensity: 'Rear Delt Block', primary: 'Rear Delts', secondary: ['Mid Traps', 'Rhomboids'], anim: 'fly', cues: ['3×12–15 Bent-Over Rear DB Fly + 2×15 Reverse Pec Deck Fly.'], caution: 'Keep spine flat during bent-over raises.' },
+              { name: 'Superset: Cable Upright Row + Barbell Shrugs', sets: 2, reps: '10–12 each', intensity: 'Trap/Delt Superset', primary: 'Upper Traps & Side Delts', secondary: ['Forearms'], anim: 'shrugs', cues: ['10–12 Cable Upright Rows immediately into 10–12 Barbell Shrugs.'], caution: 'Pull upright row only to lower chest height.' },
+              { name: 'Hanging Leg Raises + Decline Sit-Ups + Crunches', sets: 4, reps: '10 / 20 / 25', intensity: 'Core Trifecta', primary: 'Full Abs & Core', secondary: ['Hip Flexors', 'Forearms'], anim: 'leg_raise', cues: ['4×8–10 Hanging Leg Raises, 15–20 Decline Sit-Ups, 2×20–25 Floor Crunches.'], caution: 'Control swing on hanging leg raises.' }
+            ]
+          },
+          {
+            id: 'm3-d7',
+            label: 'Day 7 (Sun): Rest Day',
+            focus: 'Full Recovery & Growth',
+            isRest: true,
+            stretchCat: ['Pull & Upper', 'Legs & Lower'],
+            exercises: []
+          }
+        ]
+      },
+
+      month4plus: {
+        id: 'month4plus',
+        tabTitle: 'Month 4+: Pro Roadmap',
+        badge: 'WEEKS 14+ • INTERMEDIATE',
+        title: 'Beyond Month 3: Intermediate Progression & Periodization',
+        subtitle: 'You have completed your 90-day beginner foundation. Do NOT blindly repeat Month 3 forever—apply Double Progression, Deloads, and smart split adjustments.',
+        isRoadmap: true
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LOCALSTORAGE PERSISTENCE)
+    // =========================================================================
+    let state = {
+      phase: localStorage.getItem('ip_phase') || 'week1',
+      dayIndex: parseInt(localStorage.getItem('ip_dayIndex') || '0', 10),
+      muscleFilter: 'All',
+      completedSets: JSON.parse(localStorage.getItem('ip_completedSets') || '{}'),
+      weights: JSON.parse(localStorage.getItem('ip_weights') || '{}'),
+      dpWeight: parseFloat(localStorage.getItem('ip_dpWeight') || '20'),
+      dpTargetReps: parseInt(localStorage.getItem('ip_dpTargetReps') || '12', 10),
+      dpCurrentReps: parseInt(localStorage.getItem('ip_dpCurrentReps') || '12', 10),
+      dpIncrement: parseFloat(localStorage.getItem('ip_dpIncrement') || '2.5')
+    };
+
+    function saveState() {
+      localStorage.setItem('ip_phase', state.phase);
+      localStorage.setItem('ip_dayIndex', state.dayIndex);
+      localStorage.setItem('ip_completedSets', JSON.stringify(state.completedSets));
+      localStorage.setItem('ip_weights', JSON.stringify(state.weights));
+    }
+
+    // =========================================================================
+    // 3. CUSTOM ANIMATED SVG MOTION GRAPHIC ENGINE (ZERO EXTERNAL URLS)
+    // =========================================================================
+    function getExerciseMotionSVG(animType) {
+      const commonHead = `<circle cx="60" cy="24" r="6" fill="#F97316"/>`;
+      const bench = `<rect x="26" y="64" width="68" height="5" rx="2.5" fill="#475569"/><rect x="34" y="69" width="5" height="16" fill="#334155"/><rect x="81" y="69" width="5" height="16" fill="#334155"/>`;
+      const floor = `<line x1="14" y1="84" x2="106" y2="84" stroke="#334155" stroke-width="3" stroke-linecap="round"/>`;
+
+      const graphics = {
+        bench_press: `
+          ${bench}
+          <circle cx="34" cy="57" r="5" fill="#F97316"/>
+          <rect x="40" y="56" width="44" height="6" rx="3" fill="#E2E8F0"/>
+          <path d="M84 59 L95 76" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-press">
+            <line x1="54" y1="56" x2="54" y2="38" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="36" y1="38" x2="72" y2="38" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="38" r="5" fill="#F97316"/><circle cx="72" cy="38" r="5" fill="#F97316"/>
+          </g>
+          <path d="M18 46 L18 26 M14 30 L18 26 L22 30 M14 42 L18 46 L22 42" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        incline_press: `
+          <polygon points="32,68 74,44 77,49 35,73" fill="#475569"/>
+          <rect x="34" y="71" width="5" height="14" fill="#334155"/><rect x="70" y="50" width="5" height="35" fill="#334155"/>
+          <circle cx="72" cy="34" r="5" fill="#F97316"/>
+          <line x1="67" y1="40" x2="42" y2="57" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-incline">
+            <line x1="56" y1="46" x2="64" y2="28" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="27" r="5" fill="#F97316"/>
+          </g>
+          <path d="M84 36 L94 20 M89 20 L94 20 L94 25" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        fly: `
+          ${commonHead}
+          <rect x="52" y="33" width="16" height="28" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="61" x2="53" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="61" x2="67" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-fly-l">
+            <line x1="52" y1="38" x2="26" y2="38" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="24" cy="38" r="4.5" fill="#F97316"/>
+          </g>
+          <g class="anim-fly-r">
+            <line x1="68" y1="38" x2="94" y2="38" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="96" cy="38" r="4.5" fill="#F97316"/>
+          </g>
+          <path d="M26 26 Q42 18 54 26" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        pullover: `
+          ${bench}
+          <circle cx="36" cy="57" r="5" fill="#F97316"/>
+          <rect x="42" y="56" width="42" height="6" rx="3" fill="#E2E8F0"/>
+          <g class="anim-pullover">
+            <line x1="46" y1="56" x2="46" y2="26" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="46" cy="24" r="5.5" fill="#F97316"/>
+          </g>
+          <path d="M22 36 Q28 20 44 20" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        overhead_press: `
+          ${commonHead}
+          <rect x="52" y="33" width="16" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="60" x2="53" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="60" x2="67" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-press">
+            <line x1="44" y1="38" x2="44" y2="26" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="76" y1="38" x2="76" y2="26" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="30" y1="26" x2="90" y2="26" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="30" cy="26" r="5" fill="#F97316"/><circle cx="90" cy="26" r="5" fill="#F97316"/>
+          </g>
+          <path d="M16 32 L16 12 M12 16 L16 12 L20 16" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        lateral_raise: `
+          ${commonHead}
+          <rect x="52" y="33" width="16" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="60" x2="53" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="60" x2="67" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-fly-r">
+            <line x1="52" y1="37" x2="44" y2="60" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="43" cy="61" r="4.5" fill="#F97316"/>
+          </g>
+          <g class="anim-fly-l">
+            <line x1="68" y1="37" x2="76" y2="60" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="77" cy="61" r="4.5" fill="#F97316"/>
+          </g>
+          <path d="M24 54 Q22 38 36 32 M96 54 Q98 38 84 32" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        upright_row: `
+          ${commonHead}
+          <rect x="52" y="33" width="16" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="60" x2="53" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="60" x2="67" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-press">
+            <line x1="40" y1="56" x2="80" y2="56" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="56" r="5" fill="#F97316"/><circle cx="80" cy="56" r="5" fill="#F97316"/>
+          </g>
+          <path d="M22 56 L22 36 M18 40 L22 36 L26 40" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        tricep_pushdown: `
+          <rect x="82" y="10" width="4" height="75" fill="#475569"/>
+          <line x1="66" y1="12" x2="86" y2="12" stroke="#475569" stroke-width="4"/>
+          <circle cx="50" cy="24" r="5.5" fill="#F97316"/>
+          <rect x="45" y="32" width="10" height="26" rx="4" fill="#E2E8F0"/>
+          <line x1="50" y1="58" x2="50" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="50" y1="36" x2="54" y2="48" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-pushdown">
+            <line x1="54" y1="48" x2="70" y2="46" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="70" y1="12" x2="70" y2="46" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="70" cy="46" r="3.5" fill="#F97316"/>
+          </g>
+          <path d="M76 48 Q78 58 68 65" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        skullcrusher: `
+          ${bench}
+          <circle cx="36" cy="57" r="5" fill="#F97316"/>
+          <rect x="42" y="56" width="40" height="6" rx="3" fill="#E2E8F0"/>
+          <line x1="48" y1="56" x2="48" y2="40" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-skull">
+            <line x1="48" y1="40" x2="48" y2="24" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="23" r="5" fill="#F97316"/>
+          </g>
+        `,
+        overhead_ext: `
+          ${commonHead}
+          <rect x="52" y="33" width="16" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="60" x2="54" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="60" x2="66" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="64" y1="35" x2="64" y2="20" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-press">
+            <circle cx="64" cy="14" r="5" fill="#F97316"/>
+          </g>
+          <path d="M78 26 L78 10 M74 14 L78 10 L82 14" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        bicep_curl: `
+          ${commonHead}
+          <rect x="50" y="33" width="14" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="57" y1="60" x2="57" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="58" y1="36" x2="58" y2="50" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-curl">
+            <line x1="58" y1="50" x2="78" y2="50" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="79" cy="50" r="5" fill="#F97316"/>
+          </g>
+          <path d="M84 48 Q86 34 72 28" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        wrist_curl: `
+          ${bench}
+          <circle cx="44" cy="36" r="5.5" fill="#F97316"/>
+          <line x1="44" y1="43" x2="44" y2="63" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="44" y1="56" x2="72" y2="56" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-shrug">
+            <circle cx="76" cy="56" r="5" fill="#F97316"/>
+          </g>
+        `,
+        lat_pulldown: `
+          <line x1="28" y1="10" x2="92" y2="10" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+          <rect x="44" y="66" width="32" height="5" rx="2" fill="#475569"/>
+          <circle cx="60" cy="36" r="5.5" fill="#F97316"/>
+          <rect x="52" y="44" width="16" height="22" rx="4" fill="#E2E8F0"/>
+          <g class="anim-lat">
+            <line x1="60" y1="10" x2="60" y2="20" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="34" y1="20" x2="86" y2="20" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="52" y1="46" x2="38" y2="20" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="68" y1="46" x2="82" y2="20" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <path d="M18 22 L18 42 M14 38 L18 42 L22 38" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        row: `
+          <rect x="84" y="14" width="4" height="70" fill="#475569"/>
+          <rect x="34" y="64" width="36" height="5" rx="2" fill="#475569"/>
+          <circle cx="48" cy="34" r="5.5" fill="#F97316"/>
+          <rect x="43" y="41" width="11" height="23" rx="4" fill="#E2E8F0"/>
+          <line x1="50" y1="62" x2="78" y2="62" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-row">
+            <line x1="50" y1="46" x2="72" y2="46" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="72" y1="46" x2="84" y2="46" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 2"/>
+            <circle cx="72" cy="46" r="4" fill="#F97316"/>
+          </g>
+          <path d="M72 34 L54 34 M58 30 L54 34 L58 38" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        shrugs: `
+          ${commonHead}
+          <rect x="50" y="34" width="20" height="27" rx="5" fill="#E2E8F0"/>
+          <line x1="55" y1="61" x2="54" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="65" y1="61" x2="66" y2="83" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-shrug">
+            <line x1="48" y1="36" x2="48" y2="60" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="72" y1="36" x2="72" y2="60" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="34" y1="60" x2="86" y2="60" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="34" cy="60" r="5" fill="#F97316"/><circle cx="86" cy="60" r="5" fill="#F97316"/>
+          </g>
+          <path d="M22 44 L22 30 M18 34 L22 30 L26 34" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        squat: `
+          ${floor}
+          <g class="anim-squat">
+            <circle cx="60" cy="20" r="5.5" fill="#F97316"/>
+            <line x1="34" y1="28" x2="86" y2="28" stroke="#94A3B8" stroke-width="3"/>
+            <circle cx="34" cy="28" r="5" fill="#F97316"/><circle cx="86" cy="28" r="5" fill="#F97316"/>
+            <rect x="52" y="28" width="16" height="24" rx="5" fill="#E2E8F0"/>
+            <polyline points="54,52 46,66 54,82" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="66,52 74,66 66,82" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path d="M18 32 L18 54 M14 50 L18 54 L22 50 M14 36 L18 32 L22 36" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        leg_press: `
+          <polygon points="24,72 52,72 34,50" fill="#475569"/>
+          <circle cx="34" cy="44" r="5.5" fill="#F97316"/>
+          <line x1="38" y1="50" x2="48" y2="68" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-sled">
+            <polyline points="48,68 62,54 78,38" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="72" y1="28" x2="88" y2="44" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="84" cy="32" r="6" fill="#94A3B8"/>
+          </g>
+        `,
+        leg_extension: `
+          <rect x="34" y="56" width="34" height="5" rx="2" fill="#475569"/>
+          <rect x="34" y="34" width="5" height="46" fill="#475569"/>
+          <circle cx="46" cy="28" r="5.5" fill="#F97316"/>
+          <line x1="44" y1="36" x2="44" y2="55" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="44" y1="54" x2="64" y2="54" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          <g class="anim-legext">
+            <line x1="64" y1="54" x2="64" y2="78" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="67" cy="76" r="4.5" fill="#F97316"/>
+          </g>
+        `,
+        leg_curl: `
+          ${bench}
+          <circle cx="34" cy="56" r="5" fill="#F97316"/>
+          <line x1="40" y1="58" x2="72" y2="58" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-legcurl">
+            <line x1="72" y1="58" x2="94" y2="58" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="92" cy="54" r="4.5" fill="#F97316"/>
+          </g>
+        `,
+        lunge: `
+          ${floor}
+          <g class="anim-squat">
+            <circle cx="56" cy="22" r="5.5" fill="#F97316"/>
+            <rect x="51" y="29" width="10" height="24" rx="4" fill="#E2E8F0"/>
+            <polyline points="56,53 74,56 74,82" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="54,53 38,68 28,82" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        `,
+        deadlift: `
+          ${floor}
+          <g class="anim-crunch">
+            <circle cx="72" cy="34" r="5.5" fill="#F97316"/>
+            <line x1="66" y1="38" x2="46" y2="52" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="64" y1="42" x2="64" y2="72" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="74" r="6" fill="#F97316"/>
+          </g>
+          <line x1="46" y1="52" x2="44" y2="82" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+        `,
+        calf_raise: `
+          ${commonHead}
+          <rect x="52" y="32" width="16" height="26" rx="5" fill="#E2E8F0"/>
+          <g class="anim-calf">
+            <line x1="56" y1="58" x2="56" y2="78" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+            <line x1="64" y1="58" x2="64" y2="78" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <rect x="44" y="79" width="32" height="5" rx="2" fill="#F97316"/>
+        `,
+        leg_raise: `
+          ${floor}
+          <circle cx="28" cy="76" r="5" fill="#F97316"/>
+          <line x1="34" y1="78" x2="56" y2="78" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <g class="anim-legraise">
+            <line x1="56" y1="78" x2="92" y2="78" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M88 68 Q90 46 70 38" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `,
+        crunch: `
+          ${floor}
+          <polyline points="68,78 82,62 94,78" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="anim-crunch">
+            <line x1="68" y1="78" x2="38" y2="74" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="30" cy="72" r="5" fill="#F97316"/>
+          </g>
+        `,
+        plank: `
+          ${floor}
+          <circle cx="88" cy="60" r="5" fill="#F97316"/>
+          <polyline points="82,64 82,78 94,78" fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="82" y1="64" x2="26" y2="78" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+          <rect x="44" y="56" width="24" height="4" rx="2" fill="#10B981" class="anim-pulse"/>
+        `,
+        pushup: `
+          ${floor}
+          <g class="anim-squat">
+            <circle cx="86" cy="48" r="5" fill="#F97316"/>
+            <line x1="80" y1="52" x2="26" y2="78" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="78" y1="54" x2="78" y2="78" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        `,
+        dead_hang: `
+          <line x1="26" y1="12" x2="94" y2="12" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+          <g class="anim-sway">
+            <line x1="46" y1="12" x2="54" y2="34" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="74" y1="12" x2="66" y2="34" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="60" cy="27" r="5" fill="#F97316"/>
+            <rect x="53" y="34" width="14" height="25" rx="4" fill="#E2E8F0"/>
+            <line x1="56" y1="59" x2="56" y2="82" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="64" y1="59" x2="64" y2="82" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <path d="M22 44 L22 66 M18 62 L22 66 L26 62" stroke="#10B981" stroke-width="2" fill="none" stroke-linecap="round"/>
+        `
+      };
+
+      const inner = graphics[animType] || graphics.bench_press;
+      return `
+        <svg viewBox="0 0 120 92" class="w-full h-28 bg-[#0B1120] rounded-xl border border-slate-800/90 p-1">
+          ${inner}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderPhaseTabs() {
+      const container = document.getElementById('phaseTabs');
+      const phases = Object.values(WORKOUT_DATA);
+      container.innerHTML = phases.map(p => {
+        const active = state.phase === p.id;
+        const accentClass = p.id === 'month4plus'
+          ? (active ? 'bg-cyan-500 text-slate-950 font-extrabold shadow-lg shadow-cyan-500/20' : 'bg-slate-800/80 text-cyan-300 hover:bg-slate-800 border border-cyan-500/30')
+          : (active ? 'bg-orange-500 text-white font-extrabold shadow-lg shadow-orange-500/25' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/70');
+        return `
+          <button onclick="selectPhase('${p.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-2 ${accentClass}">
+            <span>${p.tabTitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPhase(phaseId) {
+      state.phase = phaseId;
+      state.dayIndex = 0;
+      state.muscleFilter = 'All';
+      saveState();
+      renderAll();
+    }
+
+    function selectDay(idx) {
+      state.dayIndex = idx;
+      state.muscleFilter = 'All';
+      saveState();
+      renderAll();
+    }
+
+    function setMuscleFilter(muscle) {
+      state.muscleFilter = muscle;
+      renderExercises();
+      renderMuscleFilters();
+    }
+
+    function renderPhaseBanner() {
+      const p = WORKOUT_DATA[state.phase];
+      const banner = document.getElementById('phaseBanner');
+      const rulesHtml = p.rules ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-slate-700/70">
+          ${p.rules.map(r => `
+            <div class="flex items-start gap-2 text-xs text-slate-300 bg-slate-900/60 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-orange-400 font-bold mt-0.5">✓</span>
+              <span>${r}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      banner.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full ${p.isRoadmap ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30' : 'bg-orange-500/15 text-orange-400 border border-orange-500/30'} mb-2">${p.badge}</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white">${p.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">${p.subtitle}</p>
+          </div>
+        </div>
+        ${rulesHtml}
+      `;
+    }
+
+    function renderDayPills() {
+      const p = WORKOUT_DATA[state.phase];
+      const pills = document.getElementById('dayPills');
+      if (!p || !Array.isArray(p.days)) {
+        pills.innerHTML = '';
+        return;
+      }
+      if (state.dayIndex >= p.days.length) {
+        state.dayIndex = 0;
+      }
+      pills.innerHTML = p.days.map((d, idx) => {
+        const active = state.dayIndex === idx;
+        return `
+          <button onclick="selectDay(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            active
+              ? 'bg-white text-slate-950 shadow-md'
+              : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700'
+          }">
+            ${d.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMuscleFilters() {
+      const p = WORKOUT_DATA[state.phase];
+      const container = document.getElementById('muscleFilterPills');
+      if (!p || !Array.isArray(p.days)) {
+        container.innerHTML = '';
+        return;
+      }
+      const day = p.days[state.dayIndex] || p.days[0];
+      if (!day || day.isRest || !Array.isArray(day.exercises)) {
+        container.innerHTML = '';
+        return;
+      }
+      const muscles = ['All', ...new Set(day.exercises.map(e => e.primary))];
+      container.innerHTML = muscles.map(m => {
+        const active = state.muscleFilter === m;
+        return `
+          <button onclick="setMuscleFilter('${m.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+            active ? 'bg-orange-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+          }">
+            ${m}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleSet(setKey) {
+      if (state.completedSets[setKey]) {
+        delete state.completedSets[setKey];
+      } else {
+        state.completedSets[setKey] = true;
+      }
+      saveState();
+      updateProgressBar();
+      renderExercises();
+    }
+
+    function updateWeight(exKey, val) {
+      state.weights[exKey] = val;
+      saveState();
+    }
+
+    function resetDayProgress() {
+      const p = WORKOUT_DATA[state.phase];
+      const day = p.days[state.dayIndex];
+      if (!day) return;
+      Object.keys(state.completedSets).forEach(k => {
+        if (k.startsWith(day.id + '-')) delete state.completedSets[k];
+      });
+      saveState();
+      updateProgressBar();
+      renderExercises();
+    }
+
+    function updateProgressBar() {
+      const p = WORKOUT_DATA[state.phase];
+      if (p.isRoadmap) return;
+      const day = p.days[state.dayIndex];
+      if (!day || day.isRest) {
+        document.getElementById('progressCount').textContent = 'Rest Day';
+        document.getElementById('progressBar').style.width = '100%';
+        return;
+      }
+      let total = 0;
+      let done = 0;
+      day.exercises.forEach((ex, exIdx) => {
+        for (let s = 1; s <= ex.sets; s++) {
+          total++;
+          if (state.completedSets[`${day.id}-${exIdx}-s${s}`]) done++;
+        }
+      });
+      document.getElementById('progressCount').textContent = `${done} / ${total}`;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function renderExercises() {
+      const p = WORKOUT_DATA[state.phase];
+      const area = document.getElementById('mainContentArea');
+      const controls = document.getElementById('workoutControls');
+
+      if (p.isRoadmap) {
+        controls.classList.add('hidden');
+        renderMonth4Roadmap(area);
+        renderStretchStrip(['Push & Chest', 'Pull & Back', 'Legs & Lower', 'Pull & Upper']);
+        return;
+      }
+
+      controls.classList.remove('hidden');
+      const day = p.days[state.dayIndex] || p.days[0];
+      renderStretchStrip(day.stretchCat || ['Pull & Upper']);
+      updateProgressBar();
+
+      if (day.isRest) {
+        area.innerHTML = `
+          <div class="rounded-2xl bg-slate-800/70 border border-slate-700 p-8 text-center max-w-2xl mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-4 text-3xl">🛌</div>
+            <h3 class="text-xl font-extrabold text-white">${day.label} — Active Recovery &amp; Growth</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">Muscles grow while you rest, not while you lift. Use today for 7–8 hours of quality sleep, hitting your daily protein target, light walking (7,000+ steps), and gentle full-body mobility stretches below.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = day.exercises.map((ex, idx) => ({ ...ex, origIdx: idx })).filter(ex => {
+        const matchMuscle = state.muscleFilter === 'All' || ex.primary === state.muscleFilter;
+        const matchQuery = !q ||
+          ex.name.toLowerCase().includes(q) ||
+          ex.primary.toLowerCase().includes(q) ||
+          ex.secondary.some(s => s.toLowerCase().includes(q)) ||
+          ex.caution.toLowerCase().includes(q);
+        return matchMuscle && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        area.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">No exercises match your search filter.</div>`;
+        return;
+      }
+
+      area.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${filtered.map(ex => {
+            const exKey = `${day.id}-${ex.origIdx}`;
+            const savedWeight = state.weights[exKey] || '';
+            const isFailure = ex.intensity.toLowerCase().includes('failure');
+            const isSuperset = ex.intensity.toLowerCase().includes('superset');
+            const badgeStyle = isFailure
+              ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+              : isSuperset
+                ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+                : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+            let setCheckboxes = '';
+            for (let s = 1; s <= ex.sets; s++) {
+              const setKey = `${exKey}-s${s}`;
+              const checked = !!state.completedSets[setKey];
+              setCheckboxes += `
+                <button onclick="toggleSet('${setKey}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1 ${
+                  checked
+                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-sm'
+                    : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-orange-500'
+                }">
+                  <span>S${s}</span>
+                  <span>${checked ? '✓' : ''}</span>
+                </button>
+              `;
+            }
+
+            return `
+              <article class="rounded-2xl bg-[#1E293B] border border-slate-700/90 hover:border-orange-500/50 transition shadow-lg flex flex-col justify-between overflow-hidden">
+                <div class="p-4 space-y-3.5">
+                  <!-- Top Header -->
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">#${ex.origIdx + 1} • ${ex.primary}</span>
+                      <h3 class="text-base font-extrabold text-white leading-snug mt-0.5">${ex.name}</h3>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-1 rounded-lg border whitespace-nowrap ${badgeStyle}">${ex.intensity}</span>
+                  </div>
+
+                  <!-- Animated Motion Graphic + Sets/Reps Summary -->
+                  <div class="grid grid-cols-12 gap-3 items-center">
+                    <div class="col-span-7">
+                      ${getExerciseMotionSVG(ex.anim)}
+                    </div>
+                    <div class="col-span-5 bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-center space-y-1.5">
+                      <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Volume</div>
+                        <div class="text-sm font-black text-white">${ex.sets} × ${ex.reps}</div>
+                      </div>
+                      <div class="pt-1.5 border-t border-slate-800">
+                        <label class="block text-[10px] text-slate-400 mb-1">Log Weight (kg)</label>
+                        <input type="text" value="${savedWeight}" oninput="updateWeight('${exKey}', this.value)" placeholder="e.g. 15kg" class="w-full text-center text-xs font-bold bg-slate-800 border border-slate-700 rounded-lg py-1 text-orange-300 focus:outline-none focus:border-orange-500" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Muscles Hit Pills -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30">Primary: ${ex.primary}</span>
+                    ${ex.secondary.map(sec => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">+ ${sec}</span>`).join('')}
+                  </div>
+
+                  <!-- Form Cues -->
+                  <ul class="space-y-1 text-xs text-slate-300">
+                    ${ex.cues.map(c => `<li class="flex items-start gap-1.5"><span class="text-emerald-400 font-bold">•</span><span>${c}</span></li>`).join('')}
+                  </ul>
+
+                  <!-- Caution Box -->
+                  <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-2.5 flex items-start gap-2">
+                    <span class="text-amber-400 text-sm leading-none mt-0.5">⚠️</span>
+                    <p class="text-[11px] text-amber-200/95 leading-relaxed"><strong>Caution:</strong> ${ex.caution}</p>
+                  </div>
+                </div>
+
+                <!-- Interactive Set Tracker Footer -->
+                <div class="px-4 py-3 bg-slate-900/70 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-slate-400">Track Sets:</span>
+                  <div class="flex flex-wrap items-center gap-1.5">${setCheckboxes}</div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MONTH 4+ INTERMEDIATE PROGRESSION ROADMAP & CALCULATOR
+    // =========================================================================
+    function renderMonth4Roadmap(area) {
+      area.innerHTML = `
+        <div class="space-y-6">
+          <!-- Why Not Repeat Month 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-[#1E293B] border border-cyan-500/30 p-5">
+              <div class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider mb-1">1. Why Not Repeat Month 3 Forever?</div>
+              <h3 class="text-base font-bold text-white mb-2">Beat the Repeated Bout Effect</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Your nervous system adapts to identical exercises and rep schemes within 6–8 weeks. Repeating Month 3 unchanged causes plateaus and joint fatigue. From Month 4 onward, keep core compound lifts fixed to track strength, while rotating 1–2 accessory exercises every 6–8 weeks.</p>
+            </div>
+            <div class="rounded-2xl bg-[#1E293B] border border-orange-500/30 p-5">
+              <div class="text-xs font-extrabold text-orange-400 uppercase tracking-wider mb-1">2. Mandatory Deload Protocol</div>
+              <h3 class="text-base font-bold text-white mb-2">Every 6–8 Weeks: Take 1 Deload Week</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Keep your normal exercises, but cut total sets by <strong>40–50%</strong>, drop weights by <strong>20–30%</strong>, and stop 3–4 reps short of failure. This flushes cumulative fatigue from tendons and ligaments so you return stronger.</p>
+            </div>
+            <div class="rounded-2xl bg-[#1E293B] border border-emerald-500/30 p-5">
+              <div class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-1">3. Rep-Range Periodization</div>
+              <h3 class="text-base font-bold text-white mb-2">Heavy Tension + Hypertrophy Pump</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Start workouts with <strong>6–8 heavy reps</strong> on your primary compound lift (Squat, Bench, Row, Overhead Press) for mechanical tension, followed by <strong>10–15+ reps</strong> on machines and cables for metabolic hypertrophy.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Double Progression Calculator -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-800 to-[#131C31] border border-slate-700 p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Interactive Tool</span>
+                <h3 class="text-lg font-black text-white">Double Progression Method Calculator</h3>
+                <p class="text-xs text-slate-400">The #1 science-backed way to progress weights safely after Month 3 without ego-lifting.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+              <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Current Weight (kg)</label>
+                <input type="number" step="0.5" value="${state.dpWeight}" oninput="calcDP('weight', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" />
+              </div>
+              <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Target Top Reps</label>
+                <input type="number" value="${state.dpTargetReps}" oninput="calcDP('target', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" />
+              </div>
+              <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Reps Hit on All Sets</label>
+                <input type="number" value="${state.dpCurrentReps}" oninput="calcDP('current', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-sm font-bold text-orange-400" />
+              </div>
+              <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Smallest Plate Jump (kg)</label>
+                <input type="number" step="0.5" value="${state.dpIncrement}" oninput="calcDP('inc', this.value)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" />
+              </div>
+            </div>
+
+            <div id="dpResultBox" class="rounded-xl bg-cyan-500/15 border border-cyan-500/30 p-4 text-sm text-cyan-100">
+              <!-- Populated by calcDP -->
+            </div>
+          </div>
+
+          <!-- Intermediate Split Options -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-[#1E293B] border border-slate-700 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-extrabold text-white text-base">Option A: 4-Day Upper / Lower Split</h4>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Best for Busy Schedules</span>
+              </div>
+              <p class="text-xs text-slate-300 mb-3">Hits every muscle group <strong>twice per week</strong> with 3 full recovery days.</p>
+              <ul class="text-xs text-slate-300 space-y-1.5">
+                <li><strong>Mon (Upper A):</strong> Flat Bench, Barbell Row, Overhead Press, Lat Pulldown, Arms</li>
+                <li><strong>Tue (Lower A):</strong> Barbell Squat, Stiff-Leg Deadlift, Leg Press, Calf Raises, Abs</li>
+                <li><strong>Wed &amp; Fri &amp; Sun:</strong> Rest / 8,000+ Steps</li>
+                <li><strong>Thu (Upper B):</strong> Incline DB Press, T-Bar Row, Lateral Raises, Face Pulls, Arms</li>
+                <li><strong>Sat (Lower B):</strong> Romanian Deadlift, Leg Extension, Lying Leg Curl, Calves, Abs</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-[#1E293B] border border-slate-700 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-extrabold text-white text-base">Option B: 5-Day Upper / Lower / PPL</h4>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-400">Optimal Hypertrophy</span>
+              </div>
+              <p class="text-xs text-slate-300 mb-3">Combines 2x/week muscle frequency with dedicated Push, Pull, and Leg sessions.</p>
+              <ul class="text-xs text-slate-300 space-y-1.5">
+                <li><strong>Mon:</strong> Upper Body Strength (6–8 rep compound focus)</li>
+                <li><strong>Tue:</strong> Lower Body Strength (Squat + Hinge + Calves)</li>
+                <li><strong>Wed:</strong> Active Rest &amp; Mobility</li>
+                <li><strong>Thu:</strong> Push Hypertrophy (Chest, Shoulders, Triceps — 10–15 reps)</li>
+                <li><strong>Fri:</strong> Pull Hypertrophy (Back, Rear Delts, Biceps — 10–15 reps)</li>
+                <li><strong>Sat:</strong> Legs Hypertrophy + Abs • <strong>Sun:</strong> Complete Rest</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+      calcDP();
+    }
+
+    function calcDP(field, val) {
+      if (field === 'weight') state.dpWeight = parseFloat(val) || 0;
+      if (field === 'target') state.dpTargetReps = parseInt(val, 10) || 12;
+      if (field === 'current') state.dpCurrentReps = parseInt(val, 10) || 0;
+      if (field === 'inc') state.dpIncrement = parseFloat(val) || 2.5;
+
+      localStorage.setItem('ip_dpWeight', state.dpWeight);
+      localStorage.setItem('ip_dpTargetReps', state.dpTargetReps);
+      localStorage.setItem('ip_dpCurrentReps', state.dpCurrentReps);
+      localStorage.setItem('ip_dpIncrement', state.dpIncrement);
+
+      const box = document.getElementById('dpResultBox');
+      if (!box) return;
+
+      if (state.dpCurrentReps >= state.dpTargetReps) {
+        const nextW = (state.dpWeight + state.dpIncrement).toFixed(1);
+        const startReps = Math.max(6, state.dpTargetReps - 3);
+        box.innerHTML = `<strong>🎯 Level Up Ready!</strong> Since you hit <strong>${state.dpCurrentReps} clean reps</strong> across all sets, increase your weight to <strong class="text-emerald-400">${nextW} kg</strong> next session and aim for <strong>${startReps}–${state.dpTargetReps} reps</strong>.`;
+      } else {
+        const needed = state.dpTargetReps - state.dpCurrentReps;
+        box.innerHTML = `<strong>📈 Keep Building Reps:</strong> Stay at <strong class="text-orange-400">${state.dpWeight} kg</strong> next session and try to add <strong>+${needed} rep(s)</strong> with clean form before increasing weight.`;
+      }
+    }
+
+    // =========================================================================
+    // 6. POST-WORKOUT STRETCH STRIP & MODAL
+    // =========================================================================
+    function renderStretchStrip(categories) {
+      const strip = document.getElementById('dayStretchStrip');
+      const relevant = STRETCH_LIBRARY.filter(s => categories.includes(s.category));
+      strip.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Post-Workout Cool-Down</span>
+            <h3 class="text-lg font-extrabold text-white">Recommended Stretches After Today’s Session</h3>
+          </div>
+          <button onclick="openModal('warmupModal')" class="text-xs font-bold text-emerald-300 hover:text-white underline">View Full Warm-Up &amp; Stretch Library →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${relevant.map(st => `
+            <div class="rounded-xl bg-slate-900/90 border border-emerald-500/25 p-3.5 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-bold uppercase text-emerald-400">${st.duration}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${st.category}</span>
+                </div>
+                <h4 class="font-bold text-sm text-white">${st.name}</h4>
+                <p class="text-[11px] text-emerald-300 font-semibold mt-0.5">Relaxes: ${st.relaxes}</p>
+              </div>
+              ${getExerciseMotionSVG(st.anim)}
+              <p class="text-[11px] text-slate-400 leading-relaxed">${st.tip}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderModalStretches() {
+      const grid = document.getElementById('modalStretchGrid');
+      grid.innerHTML = STRETCH_LIBRARY.map(st => `
+        <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-400">${st.duration}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300">${st.category}</span>
+          </div>
+          <div class="font-bold text-sm text-white">${st.name}</div>
+          <div class="text-xs text-emerald-300 font-medium">Relaxes: ${st.relaxes}</div>
+          ${getExerciseMotionSVG(st.anim)}
+          <p class="text-xs text-slate-400">${st.tip}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. REST TIMER & MODALS
+    // =========================================================================
+    let timerInterval = null;
+    let timeLeft = 60;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      timeLeft = seconds;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = formatTime(timeLeft);
+      display.classList.remove('text-emerald-400');
+      display.classList.add('text-orange-400');
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = 'GO!';
+          display.classList.remove('text-orange-400');
+          display.classList.add('text-emerald-400');
+        } else {
+          display.textContent = formatTime(timeLeft);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      const display = document.getElementById('timerDisplay');
+      display.textContent = '01:00';
+      display.classList.remove('text-orange-400', 'text-emerald-400');
+      display.classList.add('text-white');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    function renderAll() {
+      renderPhaseTabs();
+      renderPhaseBanner();
+      renderDayPills();
+      renderMuscleFilters();
+      renderExercises();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderModalStretches();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
